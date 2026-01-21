@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="digizilla_report" model="ir.actions.report">
+        <field name="name">Digizilla Report</field>
+        <field name="model">digizilla</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="binding_model_id" ref="model_digizilla"/>
+        <field name="binding_type">report</field>
+        <field name="report_name">digizilla.digizilla_report_template</field>
+        <field name="report_file">digizilla.digizilla_report_template</field>
+    </record>
+
+    <template id="digizilla_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+
+                <t t-foreach="docs" t-as="o">
+
+                    <h1 style="text-align:center;">Digizilla Report</h1>
+
+                    <style>
+                        table {
+                        width: 100%;
+                        border: 1px solid #b3adad;
+                        border-collapse: collapse;
+                        }
+                        table th {
+                        border: 1px solid #b3adad;
+                        padding: 5px;
+                        background: #f0f0f0;
+                        color: #313636;
+                        text-align: center;
+                        }
+                        table td {
+                        border: 1px solid #b3adad;
+                        padding: 5px;
+                        background: #ffffff;
+                        color: #313830;
+                        text-align: center;
+                        }
+                    </style>
+                    <table>
+                        <thead>
+                            <th colspan="10">Information</th>
+                        </thead>
+                        <tbody>
+                            <td>Name</td>
+                            <td>
+                                <t t-esc='o.name'/>
+                            </td>
+                            <td>Gender</td>
+                            <td>
+                                <t t-esc='o.gender'/>
+                            </td>
+                        </tbody>
+                        <tbody>
+                            <td>country</td>
+                            <td>
+                                <t t-esc='o.country_id.name'/>
+                            </td>
+
+                            <td>birth date</td>
+                            <td>
+                                <t t-esc='o.birth_date'/>
+                            </td>
+                        </tbody>
+                        <tbody>
+                            <td>Age</td>
+                            <td>
+                                <t t-esc='o.age'/>
+                            </td>
+
+
+                            <td>customer</td>
+                            <td>
+                                <t t-esc='o.customer_id.name'/>
+                            </td>
+                        </tbody>
+                        <thead>
+                            <td>No of Sales Orders</td>
+                            <td>
+                                <t t-esc='o.sales_order_count'/>
+                            </td>
+                        </thead>
+                        <thead>
+                            <th colspan="6">Tag</th>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="o.tag_ids" t-as="line">
+                                <tr>
+                                    <td>
+                                        <t t-esc="line.name"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="line.parent_id.name"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="line.color"/>
+                                    </td>
+                                </tr>
+                            </t>
+
+                        </tbody>
+                    </table>
+
+                </t>
+
+            </t>
+        </t>
+    </template>
+</odoo>

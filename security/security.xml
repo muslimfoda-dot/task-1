@@ -1,0 +1,5 @@
+<odoo>
+    <record id ="digizilla_security" model="res.groups">
+        <field name="name">digizilla</field>
+    </record>
+</odoo>
